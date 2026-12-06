@@ -2,12 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.compose.compiler)
-    id("kotlin-kapt")
-    id("com.google.gms.google-services")
     alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
 }
-
+ 
 android {
     compileSdk 34
 
@@ -50,7 +47,7 @@ android {
 
 dependencies {
 
-    implementation libs.androidx.core.ktx.v1120
+//    implementation libs.androidx.core.ktx.v1120
     implementation libs.androidx.appcompat
     implementation libs.material
     implementation libs.androidx.constraintlayout
@@ -125,13 +122,14 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
 
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-
+//    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     // dagger
     implementation libs.dagger
     implementation libs.hilt.android
     implementation libs.androidx.hilt.common
 
-    annotationProcessor libs.dagger.compiler
+    ksp libs.dagger.compiler
     ksp(libs.hilt.android.compiler)
     implementation(libs.hilt.navigation.compose)
     implementation(libs.firebase.firestore)

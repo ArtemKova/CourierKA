@@ -1,4 +1,4 @@
-package com.ka.courierka.order.neworder
+package com.ka.courierka.presentation.order.neworder
 
 
 import androidx.compose.foundation.layout.Column
@@ -10,9 +10,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
@@ -22,12 +23,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.ka.courierka.R
 import com.ka.courierka.courier.TypeViewModel
 import com.ka.courierka.di.TypeOrder
 import com.ka.courierka.di.repo.Resource
-import com.ka.courierka.order.Order
+import com.ka.courierka.presentation.events.NewOrderUIEvent
 import com.ka.courierka.tools.Constants.Companion.bigFontSize
 import com.ka.courierka.tools.Constants.Companion.buttonFontSize
 import com.ka.courierka.tools.Constants.Companion.padding
@@ -40,11 +42,20 @@ internal fun NewOrderScreen(
     viewModel: NewOrderViewModel = hiltViewModel(),
     viewModelType: TypeViewModel
 ) {
-    val orders = rememberSaveable {
-        mutableStateOf(Order("", "", "", "", "", "", "", "", "", "", ""))}
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+
+
     val net = remember { mutableStateOf(MutableLiveData<Resource<List<TypeOrder>>>()) }
     net.value = viewModelType.modelItem
     var types = net.value.value?.data
+
+    LaunchedEffect(Unit){
+        currentId?.let { viewModel.handleEvent(NewOrderUIEvent.OnEnterCustomer_id(it)) }
+    }
+
+
+
     Column(
         modifier = Modifier
             .fillMaxSize(),
@@ -60,89 +71,72 @@ internal fun NewOrderScreen(
         )
 
         TextField(
-            value = orders.value.name, onValueChange = { name ->
-                orders.value.name = name
+            value = state.name, onValueChange = { name ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterName(name))
             }, placeholder = { Text("Name") }, modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
         TextField(
-            value = orders.value.address, onValueChange = { adress ->
-                orders.value.address = adress
+            value = state.address, onValueChange = { adress ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterAddress(adress))
             }, placeholder = { Text("Adress") }, modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
         TextField(
-            value = orders.value.recadress, onValueChange = { recadress ->
-                orders.value.recadress = recadress
+            value = state.recadress, onValueChange = { recadress ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterRecadress(recadress))
             }, placeholder = { Text("Client's Adress ") },
             modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
         TextField(
-            value = orders.value.phone, onValueChange = { phone ->
-                orders.value.phone = phone
+            value = state.phone, onValueChange = { phone ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterPhone(phone))
             }, placeholder = { Text("Phone") },
             modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
         TextField(
-            value = orders.value.time, onValueChange = { time ->
-                orders.value.time = time
+            value = state.time, onValueChange = { time ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterTime(time))
             }, placeholder = { Text("Time") },
             modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
         TextField(
-            value = orders.value.isPay, onValueChange = { isPay ->
-                orders.value.isPay = isPay
+            value = state.isPay, onValueChange = { isPay ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterIsPay(isPay))
             }, placeholder = { Text("Pay") },
             modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
         TextField(
-            value = orders.value.city, onValueChange = { city ->
-                orders.value.city = city
+            value = state.city, onValueChange = { city ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterCity(city))
             }, placeholder = { Text("City") },
             modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
         TextField(
-            value = orders.value.typeOrder, onValueChange = { typeOrder ->
-                orders.value.typeOrder = typeOrder
+            value = state.typeOrder, onValueChange = { typeOrder ->
+                viewModel.handleEvent(NewOrderUIEvent.OnEnterTypeOrder(typeOrder))
             }, placeholder = { Text("Type Order") },
             modifier = Modifier
                 .padding(padding.dp)
                 .fillMaxWidth()
         )
-        val id = viewModel.setOrderId()
         Button(
             onClick = {
-                var newOrder = Order(
-                    id ?: "id",
-                    orders.value.name.trim(),
-                    orders.value.phone.trim(),
-                    orders.value.address.trim(),
-                    orders.value.recadress.trim(),
-                    currentId ?: " ",
-                    orders.value.time.trim(),
-                    orders.value.isPay.trim(),
-                    "",
-                    orders.value.city.trim(),
-                    orders.value.typeOrder.trim(),
-                    false
-                )
-
-                newOrder?.let {
-                    viewModel.createOrder(it)
+                    viewModel.handleEvent(NewOrderUIEvent.CreateNewOrder)
                     navController.navigateUp()
-                }
+
 
 
             },

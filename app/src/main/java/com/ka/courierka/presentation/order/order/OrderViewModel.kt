@@ -1,4 +1,4 @@
-package com.ka.courierka.order.order
+package com.ka.courierka.presentation.order.order
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

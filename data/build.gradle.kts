@@ -1,19 +1,14 @@
 plugins {
-//    alias(libs.plugins.android.application)
-    alias(libs.plugins.android.library)
-//    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.compose.compiler)
-    id("kotlin-kapt")
-    id("com.google.gms.google-services")
-//    id ("com.android.library")
+    alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.example.data"
-    compileSdk = 34
+    compileSdk  = 36
+
 
     defaultConfig {
 
@@ -39,14 +34,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
+//    kotlinOptions {
+//        jvmTarget = "1.8"
+//    }
     buildFeatures {
         compose = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.1"
+        kotlinCompilerExtensionVersion = "1.5.14"
     }
     packaging {
         resources {
@@ -57,7 +52,7 @@ android {
 
 dependencies {
 
-    implementation(libs.androidx.core.ktx.v1120)
+//    implementation(libs.androidx.core.ktx.v1120)
     implementation(libs.androidx.lifecycle.runtime.ktx.v262)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -86,6 +81,6 @@ dependencies {
     implementation(libs.dagger)
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.common)
-    annotationProcessor(libs.dagger.compiler)
+    ksp(libs.dagger.compiler)
     ksp(libs.hilt.android.compiler)
 }

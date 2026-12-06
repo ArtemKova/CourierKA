@@ -1,4 +1,4 @@
-package com.ka.courierka.login
+package com.ka.courierka.presentation.login
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +12,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,11 +25,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.ka.courierka.tools.Constants.Companion.padding
 import com.ka.courierka.tools.Constants.Companion.round
 import com.ka.courierka.R
 import com.ka.courierka.navigation.Routes
+import com.ka.courierka.presentation.events.LoginUIEvent
 import com.ka.courierka.tools.Constants.Companion.bigFontSize
 import com.ka.courierka.tools.Constants.Companion.buttonFontSize
 import com.ka.courierka.tools.Constants.Companion.textField
@@ -35,15 +39,10 @@ import com.ka.courierka.tools.Constants.Companion.textField
 @Composable
 internal fun LoginScreen(
     navController: NavHostController,
-    viewModel: LoginViewModel = hiltViewModel()
+    viewModel: LoginViewModel
 ) {
-
-    val email = remember { mutableStateOf("") }
-    val password = remember { mutableStateOf("") }
-    val login = viewModel.userId.observeAsState().value
-    if (login != null) {
-        navController.navigate(Routes.User.routes + "/${login.uid}")
-    }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    state.login?.let {navController.navigate(Routes.User.routes + "/${it.uid}")  }
     Column(
         modifier = Modifier
             .fillMaxSize(),
@@ -57,21 +56,23 @@ internal fun LoginScreen(
                 .fillMaxWidth(),
             textAlign = TextAlign.Center
         )
-        TextField(value = email.value, onValueChange = { email2 ->
-            email.value = email2
+        TextField(
+            value = state.email, onValueChange = { email ->
+            viewModel.handleEvent(LoginUIEvent.OnChangeEmail(email))
         }, placeholder = { Text("Email", fontSize = textField.sp) }, modifier = Modifier
-            .padding(10.dp)
-            .fillMaxWidth()
+                .padding(10.dp)
+                .fillMaxWidth()
         )
-        TextField(value = password.value, onValueChange = { pas ->
-            password.value = pas
+        TextField(
+            value = state.password, onValueChange = { pas ->
+            viewModel.handleEvent(LoginUIEvent.OnChangePassword(pas))
         }, placeholder = { Text("Password", fontSize = textField.sp) }, modifier = Modifier
-            .padding(10.dp)
-            .fillMaxWidth()
+                .padding(10.dp)
+                .fillMaxWidth()
         )
         Button(
             onClick = {
-                viewModel.login(email.value, password.value)
+                viewModel.handleEvent(LoginUIEvent.OnLogin)
             },
             shape = RoundedCornerShape(round.dp),
             modifier = Modifier
@@ -87,8 +88,8 @@ internal fun LoginScreen(
                 fontSize = textField.sp,
                 modifier = Modifier
                     .clickable(onClick = {
-                        if (email.value.isEmpty()){email.value = ""}
-                        navController.navigate(route = Routes.Forgot.routes + "/${email.value}") })
+                        navController.navigate(route = Routes.Forgot.routes + "/${state.email}")
+                    })
                     .padding(padding.dp)
             )
             Text(

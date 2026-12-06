@@ -1,5 +1,5 @@
 [versions]
-agp = "8.4.2"
+agp = "8.5.2"
 appcompat = "1.7.0"
 constraintlayout = "2.1.4"
 converterGson = "2.11.0"
@@ -14,7 +14,7 @@ hiltAndroidVersion = "2.51.1"
 hiltCommon = "1.2.0"
 hiltCompiler = "1.2.0"
 hiltLifecycleViewmodel = "1.0.0-alpha03"
-kotlin = "2.0.0"
+kotlin = "2.4.21"
 coreKtx = "1.13.1"
 junit = "4.13.2"
 junitVersion = "1.2.1"
@@ -29,7 +29,7 @@ lifecycleRuntimeKtxVersion = "2.8.3"
 lifecycleViewmodelKtx = "2.8.3"
 material = "1.12.0"
 navigationFragment = "2.7.7"
-ksp = "2.0.0-1.0.21"
+ksp = "2.3.6"
 retrofit = "2.11.0"
 roomRuntime = "2.6.1"
 lifecycleLivedataKtx = "2.8.3"
@@ -103,7 +103,7 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hiltAndroid" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+#kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-plugin" }

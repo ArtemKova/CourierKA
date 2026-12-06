@@ -45,6 +45,8 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="courierka">CourierKA</string>
+    <string name="emails">Email</string>
+    <string name="emailes">Email</string>
     <string-array name="typeCourier">
         <item>Customer</item>
         <item>Courier</item>

@@ -1,4 +1,4 @@
-package com.ka.courierka.order
+package com.ka.courierka.domain.entity
 
 import java.io.Serializable
 
